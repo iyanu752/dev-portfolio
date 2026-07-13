@@ -2,10 +2,10 @@ import "./App.css";
 import Navbar from "./pageComponents/nav";
 import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import AppLoader from "./pageComponents/appLoader";
-import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import GradualBlur from "./effects/Animations/GradualBlur/GradualBlur";
-import IntroSplash from "./pageComponents/introSplash";
+import { AnimatePresence, motion } from "framer-motion";
 
 const LandingPage = lazy(() => import("./page/landing"));
 const Menu = lazy(() => import("./page/menu"));
@@ -18,10 +18,9 @@ const Tempo = lazy(() => import("./page/tempo"));
 const EcommerceApi = lazy(() => import("./page/ecommerce"));
 const Juno = lazy(() => import("./page/juno"));
 
-const INTRO_STORAGE_KEY = "jacx-intro-played";
-
 function Layout() {
-    const [showBlur, setShowBlur] = useState(true);
+  const [showBlur, setShowBlur] = useState(true);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,6 +37,12 @@ function Layout() {
     return () => scrollableDiv?.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const scrollableDiv = document.querySelector("#scrollable-content");
+    scrollableDiv?.scrollTo({ top: 0, behavior: "instant" });
+    setShowBlur(true);
+  }, [location.pathname]);
+
   return (
     <section
       className="tech-shell"
@@ -45,7 +50,7 @@ function Layout() {
         position: "relative",
         minHeight: "100vh",
         overflow: "hidden",
-        backgroundColor: "#050806",
+        backgroundColor: "#101010",
       }}
     >
       {/* Scrollable content */}
@@ -58,7 +63,17 @@ function Layout() {
         }}
       >
         <Navbar />
-        <Outlet />
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.main
+            key={location.pathname}
+            initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: -18, filter: "blur(10px)" }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Outlet />
+          </motion.main>
+        </AnimatePresence>
       </div>
       {showBlur && (
         <div
@@ -87,28 +102,6 @@ function Layout() {
 }
 
 function App() {
-  const [showIntro, setShowIntro] = useState(() => {
-    if (window.location.pathname !== "/") return false;
-
-    const navEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-    const wasReload = navEntry?.type === "reload";
-    const alreadyPlayed = sessionStorage.getItem(INTRO_STORAGE_KEY) === "true";
-
-    return wasReload || !alreadyPlayed;
-  });
-
-  useEffect(() => {
-    if (!showIntro) return;
-
-    sessionStorage.setItem(INTRO_STORAGE_KEY, "true");
-
-    const timer = window.setTimeout(() => {
-      setShowIntro(false);
-    }, 6000);
-
-    return () => window.clearTimeout(timer);
-  }, [showIntro]);
-
   const router = useMemo(
     () =>
       createBrowserRouter([
@@ -164,7 +157,6 @@ function App() {
   return (
     <>
       <Toaster position="top-right" expand={true} />
-      {showIntro ? <IntroSplash onComplete={() => setShowIntro(false)} /> : null}
       <Suspense fallback={<AppLoader />}>
         <RouterProvider router={router} />
       </Suspense>

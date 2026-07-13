@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness } from "lucide-react";
 
 export default function Experience() {
   const experiences = [
@@ -23,50 +23,51 @@ export default function Experience() {
   ];
 
   return (
-    <section className="px-4 py-18 text-white md:px-6">
-      <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[0.7fr_1.3fr]">
-        <div className="tech-panel p-6 md:p-8">
-          <span className="terminal-label">Experience</span>
-          <h2 className="section-title mt-6 text-[clamp(2.8rem,7vw,5rem)]">
-            Work
-            <br />
-            <span className="accent">Log</span>
-          </h2>
-          <p className="muted-copy mt-6 max-w-md text-sm leading-7">
-            A short record of the environments where I shipped product work, handled interfaces, and kept learning under live constraints.
-          </p>
-        </div>
+    <section className="px-4 py-10 text-white md:px-6">
+      <div className="mx-auto max-w-7xl overflow-hidden border border-white/15">
+        <div className="grid bg-[#111] lg:grid-cols-[0.34fr_1fr_0.18fr]">
+          <div className="lime-band p-5 md:p-8">
+            <p className="editorial-word text-[clamp(4rem,9vw,7rem)]">
+              Work
+              <br />
+              Log
+            </p>
+            <BriefcaseBusiness className="mt-10 h-10 w-10" />
+          </div>
 
-        <div className="space-y-4">
-          {experiences.map((experience, index) => (
-            <a key={experience.name} href={experience.link} target="_blank" rel="noopener noreferrer">
-              <div className="tech-panel group p-5 md:p-6">
-                <div className="grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-center">
-                  <div>
-                    <p className="font-terminal text-[0.68rem] uppercase tracking-[0.22em] text-[#8d9a90]">
-                      Record {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <p className="mt-2 text-lg font-semibold uppercase tracking-[0.14em] text-white md:text-xl">
-                      {experience.name}
-                    </p>
-                  </div>
-
-                  <p className="text-base uppercase tracking-[0.12em] text-[#fff5c9]">
-                    {experience.place}
-                  </p>
-
-                  <div className="flex items-center justify-between gap-4 md:justify-end">
-                    <span className="font-terminal text-sm uppercase tracking-[0.18em] text-[#d4ff42]">
-                      {experience.year}
-                    </span>
-                    <div className="flex h-11 w-11 items-center justify-center border border-white/10 bg-black/30 text-[#d4ff42] transition-colors duration-200 group-hover:bg-[#d4ff42] group-hover:text-[#081007]">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </div>
-                  </div>
+          <div className="cream-band divide-y divide-[#111]/15">
+            {experiences.map((experience, index) => (
+              <a
+                key={experience.name}
+                href={experience.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid gap-4 p-5 transition hover:bg-white md:grid-cols-[0.2fr_1fr_0.45fr_auto] md:items-center md:p-7"
+              >
+                <span className="font-terminal text-xs uppercase tracking-[0.08em] text-[#104bff]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="text-2xl font-black uppercase md:text-4xl">{experience.name}</h3>
+                  <p className="mt-2 text-sm font-semibold uppercase text-[#555]">{experience.place}</p>
                 </div>
-              </div>
-            </a>
-          ))}
+                <span className="font-terminal text-xs uppercase tracking-[0.08em] text-[#111]/70">
+                  {experience.year}
+                </span>
+                <span className="flex h-11 w-11 items-center justify-center bg-[#104bff] text-white">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <a
+            href="/contact"
+            className="blue-band flex min-h-24 items-center justify-center p-5 font-terminal text-xs uppercase tracking-[0.08em] [writing-mode:vertical-rl] max-lg:[writing-mode:horizontal-tb]"
+          >
+            Start a project
+            <ArrowUpRight className="mt-3 h-5 w-5 max-lg:ml-3 max-lg:mt-0" />
+          </a>
         </div>
       </div>
     </section>

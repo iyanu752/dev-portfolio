@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Command, Radar, ShieldAlert } from "lucide-react";
+import { ArrowUpRight, MapPin, Radio, Sparkles } from "lucide-react";
 
 const links = [
   { label: "About Me", href: "/about", solid: true },
@@ -14,130 +14,106 @@ const links = [
   },
 ];
 
-const metrics = [
-  { label: "Focus", value: "Fullstack Systems", icon: Command, tone: "text-[#d4ff42]" },
-  { label: "Mode", value: "Interface + Backend", icon: Radar, tone: "text-[#ffd84d]" },
-  { label: "Signal", value: "Shipping Clean Products", icon: ShieldAlert, tone: "text-[#ff6b6b]" },
-];
+const services = ["Websites", "UI Engineering", "Backend APIs", "Interactive Products"];
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden px-4 pb-18 pt-32 text-white md:px-6 md:pt-36">
-      <div className="pointer-events-none absolute inset-0 opacity-30">
-        <div className="glow-grid absolute inset-0" />
-      </div>
+    <section className="relative overflow-hidden px-4 pb-10 pt-28 text-white md:px-6 md:pt-32">
+      <div className="mx-auto max-w-7xl border border-white/15 bg-[#111]">
+        <div className="grid min-h-[calc(100vh-8rem)] overflow-hidden lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="relative flex flex-col justify-between gap-10 p-5 md:p-8 lg:p-10">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="symbol-mark h-10 w-10" />
+                <span className="text-sm font-black uppercase">Software Developer</span>
+              </div>
+              <p className="max-w-[17rem] font-terminal text-[0.72rem] uppercase leading-5 tracking-[0.08em] text-[#f4f1e9]/75">
+                I design and build digital systems that feel bold, usable, and impossible to ignore.
+              </p>
+            </div>
 
-      <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="tech-panel p-6 md:p-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="terminal-label"
-          >
-            Iyanu / Jacx / Sketchy
-          </motion.div>
+            <div>
+              <motion.h1
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="editorial-word text-[clamp(6rem,22vw,17rem)]"
+              >
+                Portfolio
+              </motion.h1>
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.15 }}
+                className="mt-2 flex flex-wrap items-end gap-3"
+              >
+                <div>
+                  <p className="editorial-word text-[clamp(3.1rem,8vw,6.8rem)] text-white">Iyanu</p>
+                  <p className="editorial-word -mt-2 text-[clamp(3.1rem,8vw,6.8rem)] text-[#d6ff00]">Ahmed</p>
+                </div>
+                <a href="/contact" className="tech-button tech-button--solid mb-3">
+                  Build With Me
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </motion.div>
+            </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="mt-6 max-w-2xl font-terminal text-sm uppercase tracking-[0.16em] text-[#9fb38a]"
-          >
-            You either go big, or you go out. And I&apos;m not going out.
-            <span className="ml-3 text-[#ff6b6b]">David Martinez</span>
-          </motion.p>
-
-          <div className="mt-8">
-            <motion.h1
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.16 }}
-              className="section-title2"
-            >
-              Software
-              <br />
-              <span className="accent">Developer</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.28 }}
-              className="muted-copy mt-8 max-w-2xl text-base leading-7 md:text-lg"
-            >
-              I build focused, modern interfaces and practical backend systems with a strong bias for clean structure, sharp interactions, and products that feel deliberate under pressure.
-            </motion.p>
+            <div className="grid gap-6 md:grid-cols-[0.85fr_1fr]">
+              <div className="space-y-3">
+                {services.map((service) => (
+                  <div key={service} className="flex items-center gap-3 font-terminal text-xs uppercase tracking-[0.08em]">
+                    <ArrowUpRight className="h-4 w-4 text-[#d6ff00]" />
+                    {service}
+                  </div>
+                ))}
+              </div>
+              <div className="grid gap-3 border-l border-white/20 pl-5 font-terminal text-xs uppercase tracking-[0.08em] text-[#f4f1e9]/80">
+                <p className="flex items-center gap-3">
+                  <MapPin className="h-4 w-4 text-[#d6ff00]" />
+                  Based in Lagos, Nigeria
+                </p>
+                <p className="flex items-center gap-3">
+                  <Radio className="h-4 w-4 text-[#d6ff00]" />
+                  Available for freelance
+                </p>
+                <p className="flex items-center gap-3">
+                  <Sparkles className="h-4 w-4 text-[#d6ff00]" />
+                  Frontend / Fullstack / APIs
+                </p>
+              </div>
+            </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.42 }}
-            className="mt-10 flex flex-wrap gap-4"
-          >
-            {links.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target={item.href.startsWith("http") ? "_blank" : "_self"}
-                rel="noopener noreferrer"
-                className={`tech-button ${item.solid ? "tech-button--solid" : ""}`}
-              >
-                {item.label}
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            ))}
-          </motion.div>
-        </div>
-
-        <div className="grid gap-5">
-          {metrics.map(({ label, value, icon: Icon, tone }, index) => (
-            <motion.div
-              key={label}
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.18 + index * 0.1 }}
-              className="tech-panel flex items-center gap-4 p-5"
-            >
-              <div className="flex h-14 w-14 items-center justify-center border border-white/10 bg-black/40">
-                <Icon className={`h-6 w-6 ${tone}`} />
-              </div>
-              <div>
-                <p className="font-terminal text-xs uppercase tracking-[0.24em] text-[#8d9a90]">
-                  {label}
-                </p>
-                <p className="mt-2 text-xl font-semibold uppercase tracking-[0.08em] text-white">
-                  {value}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.52 }}
-            className="tech-panel relative min-h-[220px] overflow-hidden p-5"
-          >
-            <div className="hazard-bar mb-5" />
-            <p className="terminal-label">System Overlay</p>
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              {[
-                "GRID-LOCKED LAYOUTS",
-                "TERMINAL UI ELEMENTS",
-                "MINIMAL MOTION",
-                "INDUSTRIAL COLOR SIGNALS",
-              ].map((item) => (
-                <div key={item} className="border border-white/8 bg-black/30 p-3">
-                  <p className="font-terminal text-[0.68rem] uppercase tracking-[0.18em] text-[#d4ff42]">
-                    {item}
-                  </p>
-                </div>
-              ))}
+          <div className="relative min-h-[34rem] overflow-hidden bg-[#104bff]">
+            <div className="absolute inset-x-0 top-0 z-10 flex justify-between p-5 font-terminal text-[0.68rem] uppercase tracking-[0.08em] text-white/90 md:p-8">
+              <span>2026 / Selected work</span>
+              <span>Jacx Studio</span>
             </div>
-            <div className="pointer-events-none absolute inset-0 opacity-20 scanlines" />
-          </motion.div>
+            <div className="absolute inset-x-8 bottom-16 top-20 bg-[#d6ff00]" />
+            <div className="absolute -right-14 top-16 h-[34rem] w-[34rem] border-[5rem] border-[#111] opacity-95" />
+            <div className="absolute bottom-0 left-0 right-0 bg-[#111] p-5 md:p-8">
+              <p className="editorial-word text-[clamp(4rem,11vw,9rem)] leading-[0.75] text-[#f51d16]">
+                Bold
+                <br />
+                Useful
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                {links.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : "_self"}
+                    rel="noopener noreferrer"
+                    className={`tech-button ${item.solid ? "tech-button--solid" : ""}`}
+                  >
+                    {item.label}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="absolute right-7 top-1/2 hidden h-48 w-8 -translate-y-1/2 bg-[repeating-linear-gradient(180deg,#f4f1e9_0_4px,transparent_4px_9px)] md:block" />
+          </div>
         </div>
       </div>
     </section>
