@@ -18,11 +18,11 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl overflow-hidden border border-white/15">
         <div className="blue-band grid gap-8 p-5 md:p-8 lg:grid-cols-[1fr_0.75fr] lg:items-end">
           <div>
-            <p className="font-terminal text-xs uppercase tracking-[0.08em] text-[#d6ff00]">Let&apos;s build</p>
+            <p className="font-terminal text-xs uppercase tracking-[0.08em] text-[#d6ff00]">Contact</p>
             <h2 className="editorial-word mt-4 text-[clamp(4.5rem,13vw,12rem)]">
-              Something
+              Iyanu
               <br />
-              Epic
+              Ahmed
             </h2>
           </div>
 
@@ -33,7 +33,7 @@ export default function Footer() {
             </p>
             <p className="flex items-center gap-3 text-sm font-semibold uppercase md:text-lg">
               <MapPin className="h-5 w-5 text-[#d6ff00]" />
-              GMT +1 / Remote
+              Lagos, Nigeria / GMT +1
             </p>
             <div className="flex flex-wrap gap-3">
               {links.map((link) => (
@@ -50,8 +50,8 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 bg-[#111] p-5 font-terminal text-[0.68rem] uppercase tracking-[0.08em] text-white/65 md:p-6">
-          <span>Jacx Portfolio / 2026</span>
-          <span>Design, code, product systems</span>
+          <span>IYANU Portfolio / 2026</span>
+          <span>Full-stack software engineer</span>
         </div>
       </div>
     </footer>

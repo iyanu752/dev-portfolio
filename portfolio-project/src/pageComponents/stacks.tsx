@@ -1,19 +1,24 @@
 import type { ReactNode } from "react";
 import {
   SiAngular,
+  SiDocker,
+  SiDotnet,
   SiExpress,
   SiGit,
   SiGrafana,
   SiJavascript,
   SiMongodb,
   SiNestjs,
+  SiNextdotjs,
   SiNodedotjs,
-  SiPython,
+  SiPostgresql,
+  SiPostman,
   SiReact,
+  SiRedis,
+  SiSharp,
   SiTypescript,
-  SiVite,
 } from "react-icons/si";
-import { ArrowUpRight, CircleDot } from "lucide-react";
+import { ArrowUpRight, CircleDot, CloudCog } from "lucide-react";
 import { useState } from "react";
 
 type Stack = {
@@ -30,17 +35,23 @@ export default function Stacks() {
 
   const stacks: Stack[] = [
     { id: 1, title: "React", link: "https://react.dev/", category: "FRONTEND", icon: <SiReact className="h-10 w-10" />, color: "#61DAFB" },
-    { id: 2, title: "Angular", link: "https://angular.dev/", category: "FRONTEND", icon: <SiAngular className="h-10 w-10" />, color: "#DD0031" },
-    { id: 3, title: "TypeScript", link: "https://www.typescriptlang.org/", category: "LANGUAGE", icon: <SiTypescript className="h-10 w-10" />, color: "#3178C6" },
-    { id: 4, title: "JavaScript", link: "https://developer.mozilla.org/en-US/docs/Web/JavaScript", category: "LANGUAGE", icon: <SiJavascript className="h-10 w-10" />, color: "#F7DF1E" },
-    { id: 5, title: "Node.js", link: "https://nodejs.org/en", category: "BACKEND", icon: <SiNodedotjs className="h-10 w-10" />, color: "#339933" },
-    { id: 6, title: "Nest.js", link: "https://nestjs.com/", category: "BACKEND", icon: <SiNestjs className="h-10 w-10" />, color: "#E0234E" },
-    { id: 7, title: "Express", link: "https://expressjs.com/", category: "BACKEND", icon: <SiExpress className="h-10 w-10" />, color: "#f4f1e9" },
-    { id: 8, title: "Python", link: "https://www.python.org/", category: "LANGUAGE", icon: <SiPython className="h-10 w-10" />, color: "#3776AB" },
-    { id: 9, title: "MongoDB", link: "https://www.mongodb.com/", category: "DATABASE", icon: <SiMongodb className="h-10 w-10" />, color: "#47A248" },
-    { id: 10, title: "Vite", link: "https://vite.dev/", category: "BUILD", icon: <SiVite className="h-10 w-10" />, color: "#646CFF" },
-    { id: 11, title: "Git", link: "https://git-scm.com/", category: "DEVOPS", icon: <SiGit className="h-10 w-10" />, color: "#F05032" },
-    { id: 12, title: "Grafana", link: "https://grafana.com/", category: "MONITORING", icon: <SiGrafana className="h-10 w-10" />, color: "#F46800" },
+    { id: 2, title: "Next.js", link: "https://nextjs.org/", category: "FRONTEND", icon: <SiNextdotjs className="h-10 w-10" />, color: "#f4f1e9" },
+    { id: 3, title: "Angular", link: "https://angular.dev/", category: "FRONTEND", icon: <SiAngular className="h-10 w-10" />, color: "#DD0031" },
+    { id: 4, title: "TypeScript", link: "https://www.typescriptlang.org/", category: "LANGUAGE", icon: <SiTypescript className="h-10 w-10" />, color: "#3178C6" },
+    { id: 5, title: "JavaScript", link: "https://developer.mozilla.org/en-US/docs/Web/JavaScript", category: "LANGUAGE", icon: <SiJavascript className="h-10 w-10" />, color: "#F7DF1E" },
+    { id: 6, title: "C#", link: "https://learn.microsoft.com/en-us/dotnet/csharp/", category: "LANGUAGE", icon: <SiSharp className="h-10 w-10" />, color: "#9B4F96" },
+    { id: 7, title: "Node.js", link: "https://nodejs.org/en", category: "BACKEND", icon: <SiNodedotjs className="h-10 w-10" />, color: "#339933" },
+    { id: 8, title: "Nest.js", link: "https://nestjs.com/", category: "BACKEND", icon: <SiNestjs className="h-10 w-10" />, color: "#E0234E" },
+    { id: 9, title: "Express", link: "https://expressjs.com/", category: "BACKEND", icon: <SiExpress className="h-10 w-10" />, color: "#f4f1e9" },
+    { id: 10, title: ".NET", link: "https://dotnet.microsoft.com/", category: "BACKEND", icon: <SiDotnet className="h-10 w-10" />, color: "#512BD4" },
+    { id: 11, title: "MongoDB", link: "https://www.mongodb.com/", category: "DATABASE", icon: <SiMongodb className="h-10 w-10" />, color: "#47A248" },
+    { id: 12, title: "PostgreSQL", link: "https://www.postgresql.org/", category: "DATABASE", icon: <SiPostgresql className="h-10 w-10" />, color: "#4169E1" },
+    { id: 13, title: "Redis", link: "https://redis.io/", category: "INFRA", icon: <SiRedis className="h-10 w-10" />, color: "#FF4438" },
+    { id: 14, title: "Docker", link: "https://www.docker.com/", category: "INFRA", icon: <SiDocker className="h-10 w-10" />, color: "#2496ED" },
+    { id: 15, title: "Azure DevOps", link: "https://azure.microsoft.com/products/devops", category: "TOOLS", icon: <CloudCog className="h-10 w-10" />, color: "#0078D7" },
+    { id: 16, title: "Postman", link: "https://www.postman.com/", category: "TOOLS", icon: <SiPostman className="h-10 w-10" />, color: "#FF6C37" },
+    { id: 17, title: "Git", link: "https://git-scm.com/", category: "TOOLS", icon: <SiGit className="h-10 w-10" />, color: "#F05032" },
+    { id: 18, title: "Grafana", link: "https://grafana.com/", category: "TOOLS", icon: <SiGrafana className="h-10 w-10" />, color: "#F46800" },
   ];
 
   const categories = ["ALL", ...Array.from(new Set(stacks.map((stack) => stack.category)))];

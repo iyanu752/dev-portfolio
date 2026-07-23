@@ -4,12 +4,9 @@ import { useLocation } from "react-router-dom";
 export default function MarqueeComp() {
   const location = useLocation();
   const marquees = [
-    { id: 1, text: "[EXPERT LISTING] / SCAN OTHER PROJECTS /", link: "/expertlisting" },
+    { id: 1, text: "[JUNO] / SCAN OTHER PROJECTS /", link: "/juno" },
     { id: 2, text: "[ECOMMERCE API] / SCAN OTHER PROJECTS /", link: "/ecommerceapi" },
-    { id: 3, text: "[TEMPO] / SCAN OTHER PROJECTS /", link: "/tempo" },
-    { id: 4, text: "[JUNO] / SCAN OTHER PROJECTS /", link: "/juno" },
-    { id: 5, text: "[AGROMAT] / SCAN OTHER PROJECTS /", link: "/agromat" },
-    { id: 6, text: "[SPEEDTYPE] / SCAN OTHER PROJECTS /", link: "/speedtype" },
+    { id: 3, text: "[EXPERT LISTING] / SCAN OTHER PROJECTS /", link: "/expertlisting" },
   ];
 
   return (

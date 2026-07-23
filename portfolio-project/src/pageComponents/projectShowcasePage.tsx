@@ -52,7 +52,6 @@ export default function ProjectShowcasePage({
                   {subtitle}
                 </p>
               </div>
-              <div className="symbol-mark hidden shrink-0 sm:inline-flex" />
             </motion.div>
 
             <motion.p
@@ -83,20 +82,13 @@ export default function ProjectShowcasePage({
             </motion.div>
 
             <motion.div
-              className="mt-10 space-y-5"
+              className="mt-10"
               variants={fadeUp}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.28 }}
             >
-              <div>
-                <p className="terminal-label">System Notes</p>
-                <p className="muted-copy mt-4 text-sm leading-7">
-                  Build notes, visual slices, and captured interfaces from the project are archived below in a clean, high-contrast layout for quick scanning.
-                </p>
-              </div>
-
               <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                 {links.map(({ label, href }, index) => (
                   <a

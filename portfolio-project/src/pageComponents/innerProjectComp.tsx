@@ -9,11 +9,12 @@ export default function InnerProject() {
   const projects = [
     {
       id: 1,
-      title: "EXPERT LISTING",
-      link: "/expertlisting",
-      route: "https://expert-listing-orpin.vercel.app/",
-      useImage: false,
-      signal: "PROPERTY / TRUST",
+      title: "JUNO",
+      link: "/juno",
+      route: "https://juno.build/",
+      useImage: true,
+      image: juno,
+      signal: "OSS / SERVERLESS",
     },
     {
       id: 2,
@@ -25,36 +26,11 @@ export default function InnerProject() {
     },
     {
       id: 3,
-      title: "TEMPO",
-      link: "/tempo",
-      route: "https://dev-portfolio-eosin-pi.vercel.app/tempo",
+      title: "EXPERT LISTING",
+      link: "/expertlisting",
+      route: "https://expert-listing-orpin.vercel.app/",
       useImage: false,
-      signal: "EDITOR / SPEED",
-    },
-    {
-      id: 4,
-      title: "JUNO",
-      link: "/juno",
-      route: "https://juno.build/",
-      useImage: true,
-      image: juno,
-      signal: "OSS / SERVERLESS",
-    },
-    {
-      id: 5,
-      title: "AGROMAT",
-      link: "/agromat",
-      route: "https://agromat.vercel.app",
-      useImage: false,
-      signal: "AGRI / COMMERCE",
-    },
-    {
-      id: 6,
-      title: "SPEEDTYPE",
-      link: "/speedtype",
-      route: "https://speedtype-five.vercel.app",
-      useImage: false,
-      signal: "RHYTHM / PRACTICE",
+      signal: "PROPERTY / TRUST",
     },
   ];
 

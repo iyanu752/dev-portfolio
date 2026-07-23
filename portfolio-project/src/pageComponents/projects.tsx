@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, CircleDot } from "lucide-react";
-import juno from "@/assets/Juno.png";
+import { ArrowUpRight, CircleDot } from "lucide-react";
 
 export default function Project() {
   const [selectedCategory, setSelectedCategory] = useState("ALL");
@@ -10,76 +9,36 @@ export default function Project() {
     "ALL",
     "FRONTEND/FULLSTACK",
     "API",
-    "VS CODE EXTENSIONS",
     "GITHUB CONTRIBUTIONS",
   ] as const;
 
   const projects = [
     {
       id: 1,
-      title: "EXPERT LISTING",
-      image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900&h=650&fit=crop",
-      link: "/expertlisting",
-      route: "https://expert-listing-orpin.vercel.app/",
-      description: "Verified real-estate search system with a cleaner property discovery flow.",
-      categories: ["FRONTEND/FULLSTACK"],
-      type: "Website Design",
-      useImage: false,
+      title: "JUNO",
+      link: "/juno",
+      description: "Serverless tooling contribution with strong ownership and self-hosting control.",
+      categories: ["GITHUB CONTRIBUTIONS", "FRONTEND/FULLSTACK"],
+      type: "Open Source",
+      stack: "Open Source / Serverless / Frontend",
     },
     {
       id: 2,
       title: "E-COMMERCE API",
-      image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=900&h=650&fit=crop",
       link: "/ecommerceapi",
-      route: "https://dev-portfolio-eosin-pi.vercel.app/ecommerceapi",
       description: "Production-minded API starter with Redis, Docker, Paystack, and MongoDB.",
       categories: ["API"],
       type: "Backend System",
-      useImage: false,
+      stack: "Node.js / Express / Redis / Docker",
     },
     {
       id: 3,
-      title: "TEMPO",
-      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&h=650&fit=crop",
-      link: "/tempo",
-      route: "https://dev-portfolio-eosin-pi.vercel.app/tempo",
-      description: "AI-assisted VS Code extension focused on faster code completion workflows.",
-      categories: ["VS CODE EXTENSIONS"],
-      type: "Extension",
-      useImage: false,
-    },
-    {
-      id: 4,
-      title: "JUNO",
-      image: juno,
-      link: "/juno",
-      route: "https://juno.build/",
-      description: "Serverless tooling contribution with strong ownership and self-hosting control.",
-      categories: ["GITHUB CONTRIBUTIONS", "FRONTEND/FULLSTACK"],
-      type: "Open Source",
-      useImage: true,
-    },
-    {
-      id: 5,
-      title: "AGROMAT",
-      image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=900&h=650&fit=crop",
-      link: "/agromat",
-      route: "https://agromat.vercel.app",
-      description: "Agricultural commerce platform connecting inventory, buyers, and investment flows.",
+      title: "EXPERT LISTING",
+      link: "/expertlisting",
+      description: "Real-estate discovery platform with verified listings, cleaner search flows, and trust-focused property browsing.",
       categories: ["FRONTEND/FULLSTACK"],
-      type: "Fullstack",
-      useImage: false,
-    },
-    {
-      id: 6,
-      title: "SPEEDTYPE",
-      image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&h=650&fit=crop",
-      link: "/speedtype",
-      route: "https://speedtype-five.vercel.app",
-      description: "Typing trainer designed as a focused practice loop with lightweight game cues.",
-      categories: ["FRONTEND/FULLSTACK"],
-      type: "Interactive",
-      useImage: false,
+      type: "Fullstack Product",
+      stack: "React / API Integration / UI Systems",
     },
   ];
 
@@ -90,29 +49,34 @@ export default function Project() {
 
   return (
     <section className="px-4 py-10 text-white md:px-6">
-      <div className="mx-auto max-w-7xl overflow-hidden border border-white/15">
-        <div className="blue-band grid gap-6 p-5 md:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+      <div className="mx-auto max-w-7xl overflow-hidden border border-white/15 bg-[#111]">
+        <div className="grid gap-6 border-b border-white/15 p-5 md:p-8 lg:grid-cols-[0.72fr_1fr] lg:items-end">
           <motion.h2
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="section-title"
+            className="section-title3 text-[#f4f1e9]"
           >
             Selected
             <br />
             <span className="text-[#d6ff00]">Works</span>
           </motion.h2>
-          <div className="grid gap-5">
-            <p className="max-w-2xl text-lg font-semibold uppercase leading-6 text-white md:text-2xl md:leading-8">
-              A compact archive of product interfaces, backend systems, extensions, and open-source contributions.
+
+          <div className="grid gap-5 lg:justify-items-end">
+            <p className="max-w-2xl text-base font-semibold uppercase leading-6 text-white/80 md:text-xl md:leading-7 lg:text-right">
+              Product work across frontend systems, APIs, tooling, and open source.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2 lg:justify-end">
               {categories.map((category) => (
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
-                  className={`tech-button ${selectedCategory === category ? "tech-button--solid" : ""}`}
+                  className={`inline-flex items-center gap-2 border px-3 py-2 font-terminal text-[0.68rem] uppercase tracking-[0.08em] transition ${
+                    selectedCategory === category
+                      ? "border-[#d6ff00] bg-[#d6ff00] text-[#111]"
+                      : "border-white/15 bg-transparent text-white/70 hover:border-[#104bff] hover:bg-[#104bff] hover:text-white"
+                  }`}
                 >
                   <CircleDot className="h-4 w-4" />
                   {category}
@@ -122,71 +86,51 @@ export default function Project() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 bg-[#111] md:grid-cols-2 xl:grid-cols-3">
+        <div className="divide-y divide-white/15">
           {filteredProjects.map((project, index) => (
             <motion.a
               key={project.id}
               href={project.link}
-              initial={{ opacity: 0, y: 36 }}
+              initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: index * 0.06 }}
-              className="group border-b border-r border-white/15 bg-[#111] transition-colors duration-200 hover:bg-[#f4f1e9] hover:text-[#111]"
+              transition={{ duration: 0.45, delay: index * 0.05 }}
+              className="group grid gap-5 bg-[#111] p-5 transition-colors duration-200 hover:bg-[#f4f1e9] hover:text-[#111] md:grid-cols-[0.12fr_1fr_0.42fr_auto] md:items-center md:p-7"
             >
-              <div className="relative aspect-[1.28] overflow-hidden bg-[#104bff]">
-                {project.useImage ? (
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover grayscale transition duration-300 group-hover:grayscale-0"
-                  />
-                ) : (
-                  <iframe
-                    src={project.route}
-                    title={project.title}
-                    loading="lazy"
-                    className="pointer-events-none absolute inset-0 h-full w-full scale-[1.02] border-0"
-                  />
-                )}
-                <div className="absolute inset-0 bg-[#104bff]/25 mix-blend-color group-hover:bg-transparent" />
-                <div className="absolute left-4 top-4 rounded-full bg-[#d6ff00] px-3 py-1 font-terminal text-[0.65rem] uppercase tracking-[0.08em] text-[#111]">
-                  {String(index + 1).padStart(2, "0")}
-                </div>
-              </div>
+              <span className="font-terminal text-xs uppercase tracking-[0.08em] text-[#d6ff00] group-hover:text-[#104bff]">
+                {String(index + 1).padStart(2, "0")}
+              </span>
 
-              <div className="grid min-h-64 content-between gap-8 p-5 md:p-6">
-                <div>
+              <div>
+                <div className="flex flex-wrap items-center gap-3">
                   <p className="font-terminal text-xs uppercase tracking-[0.08em] text-[#d6ff00] group-hover:text-[#104bff]">
                     {project.type}
                   </p>
-                  <h3 className="editorial-word mt-3 text-[clamp(3.2rem,7vw,5.8rem)]">
-                    {project.title}
-                  </h3>
-                  <p className="mt-4 max-w-md text-sm leading-6 text-[#a8a8a0] group-hover:text-[#333] md:text-base">
-                    {project.description}
+                  <span className="hidden h-px w-8 bg-white/20 group-hover:bg-[#111]/20 sm:block" />
+                  <p className="font-terminal text-xs uppercase tracking-[0.08em] text-white/45 group-hover:text-[#555]">
+                    {project.categories[0]}
                   </p>
                 </div>
-
-                <div className="flex items-end justify-between gap-5">
-                  <div className="flex flex-wrap gap-2">
-                    {project.categories.map((category) => (
-                      <span key={category} className="tech-chip">
-                        {category}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#104bff] text-white transition group-hover:bg-[#111]">
-                    <ArrowRight className="h-5 w-5" />
-                  </span>
-                </div>
+                <h3 className="editorial-word mt-3 text-[clamp(3rem,7vw,5.6rem)]">
+                  {project.title}
+                </h3>
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-[#a8a8a0] group-hover:text-[#333] md:text-base">
+                  {project.description}
+                </p>
               </div>
+
+              <p className="max-w-sm font-terminal text-xs uppercase leading-5 tracking-[0.08em] text-white/55 group-hover:text-[#555]">
+                {project.stack}
+              </p>
+
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#104bff] text-white transition group-hover:bg-[#111]">
+                <ArrowUpRight className="h-5 w-5" />
+              </span>
             </motion.a>
           ))}
         </div>
 
-        <a href="/menu" className="lime-band flex items-center justify-between gap-4 p-5 font-black uppercase md:p-6">
+        <a href="/menu" className="flex items-center justify-between gap-4 border-t border-white/15 bg-[#d6ff00] p-5 font-black uppercase text-[#111] md:p-6">
           View Complete Project Index
           <ArrowUpRight className="h-6 w-6" />
         </a>

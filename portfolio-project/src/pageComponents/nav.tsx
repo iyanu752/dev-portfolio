@@ -11,11 +11,10 @@ export default function Navbar() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between border border-white/15 bg-[#101010]/90 px-4 py-3 backdrop-blur-xl md:px-6">
         <a href="/" className="flex items-center gap-3">
-          <span className="symbol-mark h-11 w-11 shrink-0" />
           <div>
-            <p className="font-terminal text-[0.65rem] uppercase tracking-[0.08em] text-[#d6ff00]">Web Developer</p>
+            <p className="font-terminal text-[0.65rem] uppercase tracking-[0.08em] text-[#d6ff00]">Software Engineer</p>
             <span className="mt-1 flex items-center gap-2 text-xl font-black uppercase text-white">
-              Jacx Portfolio
+              IYANU Portfolio
             </span>
           </div>
         </a>

@@ -41,7 +41,7 @@ export default function AboutHero() {
             <h1 className="section-title mt-6">
               Iyanu
               <br />
-              <span className="accent">Ahmed</span> <DecryptedText text="JACX" />
+              <span className="accent">Ahmed</span> <DecryptedText text="IYANU" />
             </h1>
             <p className="mt-8 max-w-2xl font-terminal text-sm uppercase tracking-[0.18em] text-[#9fb38a]">
               I always told you, you were special.
@@ -51,7 +51,6 @@ export default function AboutHero() {
             </p>
 
             <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <div className="symbol-mark h-12 w-12 shrink-0" />
               <div className="relative z-10 w-full">
                 <AudioPlayer />
               </div>

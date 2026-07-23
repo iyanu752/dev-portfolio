@@ -229,7 +229,7 @@ export default function IntroSplash({ onComplete: _onComplete }: IntroSplashProp
             animate={{ opacity: [0, 1, 1, 0.8], scale: [0.92, 1, 1.03, 0.94] }}
             transition={{ duration: 1.15, times: [0, 0.22, 0.72, 1], ease: "easeInOut" }}
           >
-            JACX
+            IYANU
             <br />
             <span className="text-[#d4ff42]">Enter</span>
           </motion.h2>

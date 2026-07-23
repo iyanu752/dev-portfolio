@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 
 export default function Stack() {
   return (
@@ -23,14 +22,10 @@ export default function Stack() {
             </motion.h2>
           </div>
 
-          <div className="grid gap-5">
+          <div className="grid gap-4">
             <p className="max-w-xl text-xl font-semibold uppercase leading-7 md:text-3xl md:leading-9">
-              Clean interfaces, practical APIs, fast builds, and enough taste to make the work feel intentional.
+              Angular, React, NestJS, Node.js, MongoDB, PostgreSQL, Redis, Docker, Azure DevOps, and Grafana.
             </p>
-            <a href="/about" className="tech-button w-fit bg-[#104bff] text-white">
-              About My Process
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
           </div>
         </div>
       </div>
