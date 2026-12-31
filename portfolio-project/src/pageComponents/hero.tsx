@@ -5,7 +5,7 @@ const links = [
   { label: "About Me", href: "/about", solid: true },
   {
     label: "Resume",
-    href: "https://drive.google.com/file/d/1elKabKn7AZxVtUfDmR9y853ODmf5zVdN/view?usp=sharing",
+    href: "/Iyanu_Ahmed_CV.pdf",
   },
   { label: "Github", href: "https://github.com/iyanu752" },
   {
@@ -14,7 +14,7 @@ const links = [
   },
 ];
 
-const focusAreas = ["Angular / React", "NestJS / Node.js", "CRM Platforms", "Database Optimisation"];
+const focusAreas = ["Angular / React", "NestJS / Node.js", "CRM & HR Platforms", "Backend Architecture"];
 
 export default function Hero() {
   return (
@@ -27,7 +27,7 @@ export default function Hero() {
                 <span className="text-sm font-black uppercase">Software Engineer</span>
               </div>
               <p className="max-w-[17rem] font-terminal text-[0.72rem] uppercase leading-5 tracking-[0.08em] text-[#f4f1e9]/75">
-                Full-stack engineer building enterprise CRM platforms, backend systems, and workflow automation.
+                Full-stack engineer building enterprise CRM, HR and payroll platforms, backend systems, and workflow automation.
               </p>
             </div>
 

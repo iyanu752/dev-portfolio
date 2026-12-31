@@ -47,7 +47,7 @@ export default function AboutHero() {
               I always told you, you were special.
             </p>
             <p className="muted-copy mt-6 max-w-2xl text-base leading-7 md:text-lg">
-              Fullstack developer with a strong pull toward clean interfaces, resilient product flows, and systems that still feel human once they leave the whiteboard.
+              Full-stack software engineer building enterprise CRM, HR and payroll platforms. I work across backend architecture, workflow automation, and React and Angular interfaces.
             </p>
 
             <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
@@ -69,7 +69,10 @@ export default function AboutHero() {
                 Fullstack Developer
               </p>
               <p className="muted-copy mt-3 text-sm leading-7">
-                Frontend craft, backend delivery, and a habit of learning new environments quickly instead of staying boxed in.
+                Experience delivering financial services CRM systems, HR and payroll workflows, and digital receipt products end to end.
+              </p>
+              <p className="muted-copy mt-3 text-sm leading-7">
+                B.Sc. Computer Science, Joseph Ayo Babalola University (2020–2023). UI Design certificate, EntryLevel (2024).
               </p>
             </div>
 
