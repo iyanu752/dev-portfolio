@@ -14,6 +14,15 @@ export default function Project() {
 
   const projects = [
     {
+      id: 4,
+      title: "MYPROOF AFRICA",
+      link: "https://myproof.africa/",
+      description: "Digital receipts and transaction verification with subscriptions, payments, inventory, and an internal admin dashboard.",
+      categories: ["FRONTEND/FULLSTACK"],
+      type: "Fullstack Product",
+      stack: "Web App / Backend API / Payments",
+    },
+    {
       id: 1,
       title: "JUNO",
       link: "/juno",

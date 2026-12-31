@@ -2,27 +2,27 @@ import { ArrowUpRight, BriefcaseBusiness } from "lucide-react";
 
 const experiences = [
   {
-    role: "Software Engineer / Founding Engineer",
-    company: "MYProof Africa",
-    year: "Apr 2026 - Present",
-    link: "https://myproof.africa/",
-    summary: "Built and deployed a digital receipt and transaction verification platform for everyday African businesses.",
+    role: "Full Stack Software Engineer",
+    company: "SNARP",
+    year: "Oct 2026 - Present",
+    link: "",
+    summary: "Building HR and payroll tools for an all-in-one business platform spanning mail, meetings, documents, CRM, and accounting.",
     highlights: [
-      "Owned the customer web app, backend API, receipt verification system, subscriptions, and internal admin command center.",
-      "Built receipt creation, PDF/email delivery, CSV imports, inventory, authentication, payments, and admin operations.",
-      "Partnered on product strategy, launch, and fundraising, helping raise N1.2m and generate over N55m worth of receipts.",
+      "Built recruitment, employee management, attendance, and learning modules for the Workforce suite.",
+      "Designed KPI tracking, multi-stage appraisals, approval workflows, scoring, and reporting.",
+      "Delivered configurable tax and pension calculations, salary advances, and asynchronous CSV/Excel imports with progress updates.",
     ],
   },
   {
     role: "Full Stack Software Developer",
     company: "ATB Technologies / Notch CRM",
-    year: "Sep 2023 - Present",
+    year: "Sep 2023 - Aug 2026",
     link: "https://atb.tech/",
-    summary: "Built enterprise CRM features for financial institutions including FirstBank, FCMB, Leadway Assurance, and NLPC PFA.",
+    summary: "Built an enterprise CRM for financial institutions including FirstBank, FCMB, Leadway Assurance, and NLPC PFA.",
     highlights: [
-      "Served 300+ users and led implementations that increased platform adoption by 35%.",
-      "Migrated the database layer from Mongoose v6 to v8, improving query performance by 20% and reducing errors by 15%.",
-      "Designed Redis-based failover for 99.9% uptime and automated lead assignment, cutting routing time from 2 minutes to 20 seconds.",
+      "Supported 5-10k requests per minute across the CRM platform.",
+      "Resolved a production outage after a Mongoose major-version upgrade and added database fallback for Redis failures.",
+      "Built lead management workflows, custom booking forms saving $2,880+ annually, and TikTok and LinkedIn Business integrations.",
     ],
   },
   {
@@ -32,8 +32,20 @@ const experiences = [
     link: "https://www.linkedin.com/company/devpally/posts/?feedView=all",
     summary: "Worked on product interfaces for a Nigerian technology ecosystem builder and talent incubator.",
     highlights: [
-      "Integrated an NLP-powered AI chatbot for 24/7 support, reducing average response time by 60%.",
-      "Refactored the frontend with responsive patterns and bundle-size optimisations, improving load performance by 35%.",
+      "Integrated a customer care chatbot to improve response times and reduce support load.",
+      "Refactored the frontend with responsive patterns and bundle-size optimisations.",
+    ],
+  },
+  {
+    role: "Software Engineer (Project)",
+    company: "MyProof Africa",
+    year: "Project",
+    link: "https://myproof.africa/",
+    summary: "Built a digital receipt and transaction verification platform for African businesses.",
+    highlights: [
+      "Delivered the web app, backend API, payments, subscriptions, receipt verification, and internal admin dashboard.",
+      "Built PDF and email receipt delivery, CSV imports, inventory, and authentication.",
+      "Partnered on strategy, launch, and fundraising; helped raise ₦1.2 million and generate over ₦55 million in receipts.",
     ],
   },
 ];
@@ -66,15 +78,17 @@ export default function Experience() {
                   <span className="font-terminal text-xs uppercase tracking-[0.08em] text-[#111]/70">
                     {experience.year}
                   </span>
-                  <a
-                    href={experience.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-11 w-11 items-center justify-center bg-[#104bff] text-white"
-                    aria-label={`Open ${experience.company}`}
-                  >
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
+                  {experience.link && (
+                    <a
+                      href={experience.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex h-11 w-11 items-center justify-center bg-[#104bff] text-white"
+                      aria-label={`Open ${experience.company}`}
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-[0.12fr_1fr]">
